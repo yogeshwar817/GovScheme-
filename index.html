@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GovScheme Awareness | Discovery Portal for Indian Citizens</title>
+    <meta name="description"
+        content="Discover major active schemes of the Government of India. Find benefits, eligibility, and how to apply for farmers, students, women, and more.">
+
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-landmark golden-text"></i>
+                <div class="logo-text">
+                    <span>Gov<span class="golden-text">Scheme</span></span>
+                    <small>Indian Citizen Awareness Portal</small>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#schemes">All Schemes</a></li>
+                    <li><a href="#eligibility">Check Eligibility</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+            <div class="header-cta">
+                <div class="lang-switch">
+                    <button onclick="toggleLanguage()" id="langBtn">हिन्दी</button>
+                </div>
+                <a href="#schemes" class="btn-primary">Explore Now</a>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="badge">Government Scheme Awareness Portal</div>
+            <h1>Discover the <span class="golden-text">Benefits</span> You Deserve</h1>
+            <p>Empowering citizens through information. Find, compare, and apply for major active government schemes
+                across India.</p>
+            <div class="hero-btns">
+                <a href="#schemes" class="btn-primary">Find My Scheme</a>
+                <a href="#about" class="btn-outline">How it Works</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">100+</span>
+                    <span class="stat-label">Active Schemes</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">8+</span>
+                    <span class="stat-label">Categories</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Accessibility</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scheme of the Day -->
+    <section class="featured-section">
+        <div class="container">
+            <div id="schemeOfTheDay" class="scheme-otd-card glass-card">
+                <!-- Content will be injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <section class="search-filter-section">
+        <div class="container">
+            <div class="search-box-container glass-card">
+                <div class="search-input-group">
+                    <div class="search-bar">
+                        <input type="text" id="schemeSearch" placeholder="Search by name, category, or benefits...">
+                        <i class="fas fa-search search-icon"></i>
+                        <div id="searchSuggestions" class="search-suggestions"></div>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <select id="originFilter">
+                        <option value="all">All Governments</option>
+                        <option value="central">Central Govt</option>
+                        <option value="tamilnadu">Tamil Nadu Govt</option>
+                        <option value="maharashtra">Maharashtra Govt</option>
+                    </select>
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="farmer">Farmers</option>
+                        <option value="education">Education</option>
+                        <option value="health">Health</option>
+                        <option value="women">Women & Child</option>
+                        <option value="business">Employment & Business</option>
+                        <option value="housing">Housing</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="categories-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Browse by <span class="golden-text">Category</span></h2>
+                <div class="underline"></div>
+            </div>
+            <div class="category-grid">
+                <div class="cat-card" data-category="women">
+                    <div class="cat-icon"><i class="fas fa-female"></i></div>
+                    <h3>Women & Child</h3>
+                    <p>Welfare and empowerment schemes for women and children.</p>
+                </div>
+                <div class="cat-card" data-category="farmer">
+                    <div class="cat-icon"><i class="fas fa-seedling"></i></div>
+                    <h3>Farmers</h3>
+                    <p>Financial support and insurance for the agricultural sector.</p>
+                </div>
+                <div class="cat-card" data-category="education">
+                    <div class="cat-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Education</h3>
+                    <p>Scholarships and skill development for students.</p>
+                </div>
+                <div class="cat-card" data-category="health">
+                    <div class="cat-icon"><i class="fas fa-hospital-user"></i></div>
+                    <h3>Health</h3>
+                    <p>Affordable healthcare and medical insurance cover.</p>
+                </div>
+                <div class="cat-card" data-category="business">
+                    <div class="cat-icon"><i class="fas fa-briefcase"></i></div>
+                    <h3>Business</h3>
+                    <p>Support for entrepreneurs, startups, and small businesses.</p>
+                </div>
+                <div class="cat-card" data-category="housing">
+                    <div class="cat-icon"><i class="fas fa-home"></i></div>
+                    <h3>Housing</h3>
+                    <p>Affordable housing and urban development initiatives.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schemes List Section -->
+    <section id="schemes" class="schemes-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Major Active <span class="golden-text">Schemes</span></h2>
+                <p>Curated list of critical central government programs</p>
+            </div>
+
+            <div class="schemes-grid" id="schemesGrid">
+                <!-- JS will inject scheme cards here -->
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Loading schemes...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="quiz-section">
+        <div class="container">
+            <div class="glass-card quiz-container">
+                <div id="quiz-start">
+                    <h2>Find the Right <span class="golden-text">Scheme</span> for You</h2>
+                    <p>Answer 3 simple questions and we'll recommend the best government benefits matching your profile.
+                    </p>
+                    <button class="btn-primary" onclick="startQuiz()">Start Discovery Quiz</button>
+                </div>
+
+                <div id="quiz-question-container" style="display: none;">
+                    <div class="quiz-progress-bar">
+                        <div id="quiz-progress" class="quiz-progress-fill"></div>
+                    </div>
+                    <div id="quiz-content">
+                        <!-- Questions injected by JS -->
+                    </div>
+                </div>
+
+                <div id="quiz-results" style="display: none;">
+                    <h3>Recommended for You</h3>
+                    <div id="recommended-schemes-grid" class="schemes-grid"></div>
+                    <button class="btn-outline" onclick="resetQuiz()" style="margin-top: 30px;">Restart Quiz</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility Checker Section -->
+    <section id="eligibility" class="eligibility-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Eligibility <span class="golden-text">Checker</span></h2>
+                <p>Enter your details to find schemes you qualify for</p>
+            </div>
+            <div class="glass-card checker-container">
+                <form id="eligibilityForm" class="checker-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Age</label>
+                            <input type="number" id="userAge" placeholder="e.g. 25">
+                        </div>
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select id="userGender">
+                                <option value="all">Any</option>
+                                <option value="female">Female</option>
+                                <option value="male">Male</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Occupation</label>
+                            <select id="userOccupation">
+                                <option value="all">Any</option>
+                                <option value="farmer">Farmer</option>
+                                <option value="student">Student</option>
+                                <option value="business">Entrepreneur / Small Business</option>
+                                <option value="unemployed">Unemployed</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Yearly Income (₹)</label>
+                            <input type="number" id="userIncome" placeholder="e.g. 250000">
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="userCaste">
+                                <option value="all">Any</option>
+                                <option value="general">General</option>
+                                <option value="obc">OBC</option>
+                                <option value="sc_st">SC / ST</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Government</label>
+                            <select id="userOrigin">
+                                <option value="all">Both Central & State</option>
+                                <option value="central">Central Govt Only</option>
+                                <option value="tamilnadu">Tamil Nadu Govt Only</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Mobile Number</label>
+                            <input type="tel" id="userPhone" placeholder="10-digit number">
+                        </div>
+                    </div>
+                    <button type="button" class="btn-primary" onclick="checkEligibility()"
+                        style="margin-top: 30px; width: 100%;">Find Eligible Schemes</button>
+                </form>
+            </div>
+
+            <div id="eligibilityResults" class="schemes-grid" style="margin-top: 50px;">
+                <!-- Results shown here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container glass-card about-inner">
+            <div class="about-content">
+                <h2>Bridging the <span class="golden-text">Awareness Gap</span></h2>
+                <p>Millions of citizens are eligible for government benefits but remain unaware of them. Our mission is
+                    to simplify government scheme discovery for every Indian, from rural farmers to urban entrepreneurs.
+                </p>
+                <ul class="about-list">
+                    <li><i class="fas fa-check-circle golden-text"></i> <span></span>Verified Information</span></li>
+                    <li><i class="fas fa-check-circle golden-text"></i> <span>Simple Descriptions</span></li>
+                    <li><i class="fas fa-check-circle golden-text"></i> <span>Easy Application Guides</span></li>
+                </ul>
+            </div>
+            <div class="about-image">
+                <div class="image-placeholder">
+                    <i class="fas fa-hands-helping fa-4x golden-text"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Help Centre Section -->
+    <section id="help" class="help-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Help <span class="golden-text">Centre</span></h2>
+                <p>Support, FAQs, and Contact Information</p>
+            </div>
+
+            <div class="help-grid">
+                <!-- FAQs Accordion -->
+                <div class="faq-container">
+                    <h3>Frequently Asked Questions</h3>
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>How do I apply for a scheme?</span>
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <div class="accordion-panel">
+                                <p>Each scheme has a "Learn More" button which provides step-by-step instructions.
+                                    Usually, you can apply through the official portal link provided or by visiting your
+                                    local Jan Seva Kendra.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>What documents are generally required?</span>
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <div class="accordion-panel">
+                                <p>Standard documents include Aadhar Card, Income Certificate, Domicile Proof, and Bank
+                                    Passbook. Specific requirements vary by scheme.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Is this an official government website?</span>
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <div class="accordion-panel">
+                                <p>No, this is an independent awareness initiative. We aggregate information from
+                                    official sources (india.gov.in, myscheme.gov.in) to make it easier for you to
+                                    discover benefits.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-container glass-card">
+                    <h3>Contact Support</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email / Phone</label>
+                            <input type="text" placeholder="contact@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Query Description</label>
+                            <textarea placeholder="How can we help you?" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%;">Submit Ticket</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awareness Section -->
+    <section class="awareness-section">
+        <div class="container impact-container glass-card">
+            <div class="impact-stats">
+                <div class="impact-item">
+                    <h2 class="golden-text">60%</h2>
+                    <p>Citizens are unaware of active schemes they are eligible for.</p>
+                </div>
+                <div class="impact-item">
+                    <h2 class="golden-text">₹20K Cr+</h2>
+                    <p>Benefits remain unclaimed annually due to lack of information.</p>
+                </div>
+            </div>
+            <div class="impact-cta">
+                <h3>Awareness starts with <span class="golden-text">Sharing</span></h3>
+                <p>Help your friends and family discover the benefits they deserve.</p>
+                <div class="social-share">
+                    <button class="share-btn"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                    <button class="share-btn"><i class="fab fa-facebook-f"></i> Facebook</button>
+                    <button class="share-btn"><i class="fab fa-twitter"></i> Twitter</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <div class="logo">
+                        <span>Gov<span class="golden-text">Scheme</span></span>
+                    </div>
+                    <p>An independent awareness initiative to help citizens discover and access government benefits.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#schemes">Schemes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Official Portals</h4>
+                    <ul>
+                        <li><a href="https://india.gov.in" target="_blank">India.gov.in</a></li>
+                        <li><a href="https://myscheme.gov.in" target="_blank">MyScheme Portal</a></li>
+                        <li><a href="https://digitalindia.gov.in" target="_blank">Digital India</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 GovScheme Awareness Portal. All rights reserved.</p>
+                <p class="disclaimer">Disclaimer: This is not an official government website. Information is sourced
+                    from official portals.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scheme Modal -->
+    <div id="schemeModal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content glass-card">
+            <button class="close-modal">&times;</button>
+            <div id="modalBody">
+                <!-- Data injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <!-- Back to Top Button -->
+    <div id="backToTop" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+</body>
+
+</html>
